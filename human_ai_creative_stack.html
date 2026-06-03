@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Human-AI Creative Stack — Your Learning Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,800;1,9..144,300;1,9..144,600&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:         #f7f4ee;
+  --bg2:        #eeeae0;
+  --ink:        #1a1612;
+  --ink2:       #4a4438;
+  --ink3:       #8a7e6e;
+  --border:     #d8d0c0;
+
+  /* Layer accent colors */
+  --c1: #1a3a5c;   /* Foundation — deep navy */
+  --c2: #5c2d91;   /* SVG & Art — royal purple */
+  --c3: #c4501a;   /* Interactions — burnt sienna */
+  --c4: #1a6b45;   /* Spatial — forest green */
+  --c5: #8b1a1a;   /* AI + LLM — deep crimson */
+  --c6: #1a5a6b;   /* Storytelling — teal */
+  --c7: #6b4c1a;   /* Wisdom — warm amber */
+
+  --mono: 'JetBrains Mono', monospace;
+  --display: 'Fraunces', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ── NAV ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247,244,238,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.6rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-right: 0.5rem;
+}
+
+.nav-pill {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  border: 1px solid currentColor;
+  color: var(--ink3);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-pill:hover { color: var(--ink); background: var(--bg2); }
+
+/* ── HERO ── */
+.hero {
+  padding: 5rem 2rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle at 70% 30%, rgba(92,45,145,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.hero-label::before { content: ''; width: 30px; height: 1px; background: var(--ink3); }
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  max-width: 820px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--c2);
+}
+
+.hero-lead {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink2);
+  max-width: 680px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+  border-left: 3px solid var(--c2);
+  padding-left: 1.2rem;
+}
+
+/* ── QUICK ANSWER ── */
+.quick-answer {
+  background: var(--ink);
+  color: #f7f4ee;
+  border-radius: 6px;
+  padding: 1.8rem 2rem;
+  margin: 0 auto 4rem;
+  max-width: 1100px;
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-answer::after {
+  content: '💡';
+  position: absolute;
+  right: 2rem; top: 50%;
+  transform: translateY(-50%);
+  font-size: 5rem;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.qa-label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e8c96a;
+  margin-bottom: 0.7rem;
+}
+
+.quick-answer p {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(247,244,238,0.9);
+  max-width: 820px;
+}
+
+.quick-answer strong { color: #e8c96a; font-weight: 600; }
+
+/* ── KEY QUESTIONS ── */
+.kq-wrap {
+  max-width: 1100px;
+  margin: 0 auto 4rem;
+  padding: 0 2rem;
+}
+
+.kq-header {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 1.2rem;
+}
+
+.kq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.6rem;
+}
+
+.kq-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.7rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--ink2);
+  transition: border-color 0.2s;
+}
+
+.kq-item:hover { border-color: var(--ink3); }
+
+.kq-arrow { color: var(--c2); flex-shrink: 0; font-weight: 600; margin-top: 1px; }
+
+/* ── DIVIDER ── */
+.divider {
+  max-width: 1100px;
+  margin: 0 auto 3rem;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.divider-line { flex: 1; height: 1px; background: var(--border); }
+
+.divider-label {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+
+/* ── LAYER CARDS (main sections) ── */
+.layers {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  margin-bottom: 4rem;
+}
+
+.layer {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.layer:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+
+.layer-header {
+  display: grid;
+  grid-template-columns: 6px 1fr;
+}
+
+.layer-accent { border-radius: 0; }
+
+.layer-header-content {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.4rem 1.8rem;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.layer-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: white;
+  background: var(--layer-color, #333);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.layer-title {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.layer-title em {
+  font-weight: 300;
+  color: var(--ink3);
+  display: block;
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-top: 0.1rem;
+}
+
+.layer-tag {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 20px;
+  padding: 0.18rem 0.55rem;
+  color: var(--layer-color, #333);
+}
+
+.layer-body {
+  padding: 1.5rem 1.8rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2.5rem;
+}
+
+.layer-desc {
+  font-size: 0.92rem;
+  color: var(--ink2);
+  line-height: 1.75;
+  grid-column: 1 / -1;
+}
+
+.layer-desc strong { color: var(--ink); font-weight: 500; }
+
+/* ── RESOURCE COLUMNS ── */
+.res-col h4 {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.res-list { list-style: none; }
+
+.res-item {
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.83rem;
+}
+
+.res-item:last-child { border-bottom: none; }
+
+.res-link {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  display: block;
+  transition: color 0.15s;
+}
+
+.res-link:hover { color: var(--layer-color, #333); }
+
+.res-sub {
+  font-size: 0.75rem;
+  color: var(--ink3);
+  margin-top: 0.1rem;
+  line-height: 1.4;
+}
+
+/* ── TOOLS ROW ── */
+.tools-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tool-chip {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 0.22rem 0.6rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--ink2);
+}
+
+/* ── WORKFLOW SECTION ── */
+.workflow-wrap {
+  max-width: 1100px;
+  margin: 0 auto 4rem;
+  padding: 0 2rem;
+}
+
+.workflow-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem 2.2rem;
+}
+
+.workflow-title {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.workflow-sub {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1rem;
+  color: var(--ink3);
+  margin-bottom: 2rem;
+}
+
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.wf-step {
+  background: white;
+  padding: 1.2rem;
+}
+
+.wf-step-num {
+  font-family: var(--mono);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--border);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.wf-step-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.wf-step-desc {
+  font-size: 0.8rem;
+  color: var(--ink3);
+  line-height: 1.55;
+}
+
+/* ── WISDOM SECTION ── */
+.wisdom-wrap {
+  max-width: 1100px;
+  margin: 0 auto 4rem;
+  padding: 0 2rem;
+}
+
+.wisdom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.wisdom-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--c7);
+  border-radius: 0 0 6px 6px;
+  padding: 1.3rem;
+}
+
+.wisdom-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+
+.wisdom-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.97rem;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.wisdom-text {
+  font-size: 0.82rem;
+  color: var(--ink2);
+  line-height: 1.65;
+}
+
+/* ── BOTTOM LINE ── */
+.bottom-line {
+  max-width: 1100px;
+  margin: 0 auto 4rem;
+  padding: 0 2rem;
+}
+
+.bl-card {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 8px;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.bl-card::before {
+  content: '∞';
+  position: absolute;
+  right: 2rem;
+  bottom: -1rem;
+  font-size: 12rem;
+  opacity: 0.05;
+  font-family: var(--display);
+  pointer-events: none;
+}
+
+.bl-label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e8c96a;
+  margin-bottom: 1rem;
+}
+
+.bl-card h2 {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.bl-card p {
+  font-size: 0.97rem;
+  color: rgba(247,244,238,0.82);
+  line-height: 1.85;
+  max-width: 760px;
+}
+
+.bl-card p + p { margin-top: 0.9rem; }
+.bl-card strong { color: #e8c96a; font-weight: 500; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem;
+  text-align: center;
+}
+
+footer p {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink3);
+  letter-spacing: 0.08em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero, .quick-answer, .kq-wrap, .layers, .workflow-wrap, .wisdom-wrap, .bottom-line {
+  animation: fadeUp 0.7s ease both;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .layer-body { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.2rem; }
+  .workflow-steps { grid-template-columns: 1fr; }
+  .nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ NAV ══════ -->
+<nav class="nav">
+  <span class="nav-label">Jump to</span>
+  <a class="nav-pill" href="#foundation">Foundation</a>
+  <a class="nav-pill" href="#svg">SVG & Art</a>
+  <a class="nav-pill" href="#interactions">Interactions</a>
+  <a class="nav-pill" href="#spatial">Spatial</a>
+  <a class="nav-pill" href="#ai-llm">AI + LLM</a>
+  <a class="nav-pill" href="#storytelling">Storytelling</a>
+  <a class="nav-pill" href="#wisdom">Wisdom</a>
+  <a class="nav-pill" href="#workflow">Workflow</a>
+</nav>
+
+
+<!-- ══════ HERO ══════ -->
+<div class="hero">
+  <div class="hero-label">Your complete learning roadmap · 2026</div>
+  <h1>The Human–AI<br>Creative <em>Intelligence</em> Stack</h1>
+  <p class="hero-lead">
+    A curated learning path for building technology that makes humans wiser — 
+    from HTML foundations to AI-powered storytelling, spatial data, and video creation. 
+    Every resource chosen because humans and machines working together is the most 
+    powerful creative force that has ever existed.
+  </p>
+</div>
+
+
+<!-- ══════ QUICK ANSWER ══════ -->
+<div class="quick-answer">
+  <div class="qa-label">💡 Quick Answer</div>
+  <p>
+    The fastest path is to <strong>learn the layers in order</strong> — HTML/CSS as your canvas, SVG as your art engine, JavaScript + GSAP for interaction, D3/Mapbox for spatial data, then LLM APIs (Claude, OpenAI) as the intelligence layer on top. Use <strong>Claude, p5.js, Observable, and Three.js</strong> together as your creative coding lab. To make videos and stories: write human narrative → use AI to animate → export with GSAP/CSS. To build technology that makes people <strong>wiser</strong>: capture real decisions, give them context, surface patterns — that is the intelligence layer every organisation and family now needs.
+  </p>
+</div>
+
+
+<!-- ══════ KEY QUESTIONS ══════ -->
+<div class="kq-wrap">
+  <div class="kq-header">// Key Questions This Roadmap Answers</div>
+  <div class="kq-grid">
+    <div class="kq-item"><span class="kq-arrow">→</span>Where do I start learning HTML, CSS and SVG from scratch in 2026?</div>
+    <div class="kq-item"><span class="kq-arrow">→</span>How do I use an LLM like Claude to generate and animate SVG art?</div>
+    <div class="kq-item"><span class="kq-arrow">→</span>What tools turn code into videos and interactive stories?</div>
+    <div class="kq-item"><span class="kq-arrow">→</span>How do I add spatial data and maps to my creative projects?</div>
+    <div class="kq-item"><span class="kq-arrow">→</span>What is the workflow for human + AI collaborative creation?</div>
+    <div class="kq-item"><span class="kq-arrow">→</span>How do I build an intelligence layer that makes humans wiser?</div>
+    <div class="kq-item"><span class="kq-arrow">→</span>What courses exist for AI-native creative professionals in 2026?</div>
+    <div class="kq-item"><span class="kq-arrow">→</span>How do I go from zero code to shipping a creative AI product?</div>
+  </div>
+</div>
+
+
+<!-- ══════ SECTION DIVIDER ══════ -->
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-label">The Seven Layers</div>
+  <div class="divider-line"></div>
+</div>
+
+
+<!-- ══════ LAYERS ══════ -->
+<div class="layers">
+
+  <!-- LAYER 1 — FOUNDATION -->
+  <div class="layer" id="foundation" style="--layer-color: var(--c1);">
+    <div class="layer-header">
+      <div class="layer-accent" style="background: var(--c1); width: 6px;"></div>
+      <div class="layer-header-content">
+        <span class="layer-num" style="background:var(--c1);">LAYER 01</span>
+        <div class="layer-title">HTML & CSS — Your Canvas
+          <em>The language of every screen. Start here, always.</em>
+        </div>
+        <span class="layer-tag" style="--layer-color:var(--c1);">Beginner · 2–4 weeks</span>
+      </div>
+    </div>
+    <div class="layer-body">
+      <p class="layer-desc">
+        HTML is the structure of everything you see online. CSS is what makes it beautiful — colours, layouts, animations, typography. Before AI, videos, or spatial data, you need to be comfortable writing a page. The good news: <strong>LLMs like Claude can write 90% of your HTML/CSS</strong> while you learn to read, direct, and refine it. This is the most powerful way to learn in 2026 — build real things immediately.
+      </p>
+
+      <div class="res-col">
+        <h4>Learn Here</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank">MDN Web Docs — Learn HTML & CSS</a>
+            <div class="res-sub">The definitive free reference. Start with "Getting started with the web." Written by Mozilla, updated constantly.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://www.freecodecamp.org/learn/2022/responsive-web-design/" target="_blank">freeCodeCamp — Responsive Web Design</a>
+            <div class="res-sub">Free, project-based, 300 hours. Build 20 projects as you go. Widely trusted since 2014.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://css-tricks.com" target="_blank">CSS-Tricks</a>
+            <div class="res-sub">The world's best CSS reference. Their "Complete Guide to Flexbox" and "Complete Guide to Grid" are must-reads.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="res-col">
+        <h4>Practice Tools</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://codepen.io" target="_blank">CodePen</a>
+            <div class="res-sub">Live browser editor. Write HTML/CSS/JS and see it instantly. Huge community of examples to learn from.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://claude.ai" target="_blank">Claude (Artifacts)</a>
+            <div class="res-sub">Ask Claude to build you any HTML page, then study the code. This is learning-by-doing at speed.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://web.dev/learn/css" target="_blank">web.dev — Learn CSS (Google)</a>
+            <div class="res-sub">26 modules covering everything from box model to animations. Free, beautifully taught.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tools-row">
+        <span class="tool-chip">HTML5</span>
+        <span class="tool-chip">CSS3</span>
+        <span class="tool-chip">Flexbox</span>
+        <span class="tool-chip">CSS Grid</span>
+        <span class="tool-chip">CSS Variables</span>
+        <span class="tool-chip">Media Queries</span>
+        <span class="tool-chip">CSS Keyframes</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- LAYER 2 — SVG & ART -->
+  <div class="layer" id="svg" style="--layer-color: var(--c2);">
+    <div class="layer-header">
+      <div class="layer-accent" style="background: var(--c2); width: 6px;"></div>
+      <div class="layer-header-content">
+        <span class="layer-num" style="background:var(--c2);">LAYER 02</span>
+        <div class="layer-title">SVG Art & Creative Coding
+          <em>Draw anything. Animate everything. Generate with AI.</em>
+        </div>
+        <span class="layer-tag" style="--layer-color:var(--c2);">Beginner–Intermediate · 4–6 weeks</span>
+      </div>
+    </div>
+    <div class="layer-body">
+      <p class="layer-desc">
+        SVG (Scalable Vector Graphics) is the bridge between art and code. It scales perfectly on any screen, can be animated with CSS or JavaScript, and — crucially — <strong>LLMs can generate complete SVG art from a text description</strong>. Research from Stanford and NeurIPS 2025 shows systems like Keyframer and Decomate already let designers describe motion in plain English and receive working animated SVG code. p5.js is the creative coding library used by artists, educators, and generative artists worldwide.
+      </p>
+
+      <div class="res-col">
+        <h4>Learn SVG</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://www.svgbackgrounds.com/element/svg-tutorial/" target="_blank">SVG Tutorial — Sara Soueidan</a>
+            <div class="res-sub">The most thorough SVG deep dive on the web. Paths, shapes, viewBox, animations — all covered.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://vectosolve.com/blog/svg-animations-css-javascript-2026" target="_blank">SVG Animations in 2026 — Vectosolve</a>
+            <div class="res-sub">Complete 2026 guide: CSS keyframes → Web Animations API → GSAP → AI tools for rapid prototyping.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://arxiv.org/abs/2402.06071" target="_blank">Keyframer Research Paper (MIT/Stanford)</a>
+            <div class="res-sub">Academic paper on animating SVGs with natural language prompts. Shows exactly how AI + SVG works together.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="res-col">
+        <h4>Creative Coding (p5.js)</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://www.youtube.com/@TheCodingTrain" target="_blank">The Coding Train (YouTube)</a>
+            <div class="res-sub">Daniel Shiffman's channel — the most joyful creative coding education on the internet. p5.js, ML, generative art.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://p5js.org/education-resources/" target="_blank">p5.js Official Education Resources</a>
+            <div class="res-sub">Workshops, courses, and community projects. Includes ML5.js for applying machine learning to creative output.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://www.codecademy.com/learn/learn-p5js" target="_blank">Codecademy — Learn p5.js</a>
+            <div class="res-sub">Structured, beginner-friendly. Includes an AI learning assistant that gives you instant feedback on your code.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tools-row">
+        <span class="tool-chip">SVG</span>
+        <span class="tool-chip">p5.js</span>
+        <span class="tool-chip">ml5.js</span>
+        <span class="tool-chip">GSAP</span>
+        <span class="tool-chip">Keyframer</span>
+        <span class="tool-chip">Decomate</span>
+        <span class="tool-chip">OpenProcessing</span>
+        <span class="tool-chip">Figma</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- LAYER 3 — INTERACTIONS -->
+  <div class="layer" id="interactions" style="--layer-color: var(--c3);">
+    <div class="layer-header">
+      <div class="layer-accent" style="background: var(--c3); width: 6px;"></div>
+      <div class="layer-header-content">
+        <span class="layer-num" style="background:var(--c3);">LAYER 03</span>
+        <div class="layer-title">Interactions, Animation & Motion
+          <em>Make things respond. Make things feel alive.</em>
+        </div>
+        <span class="layer-tag" style="--layer-color:var(--c3);">Intermediate · 4–8 weeks</span>
+      </div>
+    </div>
+    <div class="layer-body">
+      <p class="layer-desc">
+        Interaction is what separates a static document from a living experience. JavaScript powers every click, scroll, hover, and transition. <strong>GSAP (GreenSock) is the industry gold standard for animation timelines</strong> — used by major studios, agencies, and award-winning sites. Three.js takes you into 3D. Combine these with AI-generated content and you have the toolset for creating cinematic, interactive narratives entirely in the browser.
+      </p>
+
+      <div class="res-col">
+        <h4>JavaScript & Animation</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://javascript.info" target="_blank">javascript.info</a>
+            <div class="res-sub">The most complete free JavaScript course online. 40 chapters. Goes from beginner to async/events/DOM.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://greensock.com/learning/" target="_blank">GSAP Learning Hub</a>
+            <div class="res-sub">Free video courses and documentation from the makers of GSAP. Covers timelines, scroll triggers, SVG morphing, and more.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://threejs-journey.com" target="_blank">Three.js Journey — Bruno Simon</a>
+            <div class="res-sub">The definitive Three.js course — 93 lessons, 3D graphics, shaders, particles. Worth every minute.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="res-col">
+        <h4>No-Code + AI Motion</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://juno.studio" target="_blank">Juno Studio</a>
+            <div class="res-sub">No-code studio for interactive, audio-reactive, time-based art. Start from a recipe or blank canvas. Publish instantly.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://www.derivative.ca" target="_blank">TouchDesigner</a>
+            <div class="res-sub">Powerful visual programming environment for live shows, installations, and real-time interactive media.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://lovable.dev" target="_blank">Lovable</a>
+            <div class="res-sub">AI app builder that lets you describe an interactive experience and get working TypeScript/React code instantly.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tools-row">
+        <span class="tool-chip">JavaScript</span>
+        <span class="tool-chip">GSAP</span>
+        <span class="tool-chip">Three.js</span>
+        <span class="tool-chip">Web Animations API</span>
+        <span class="tool-chip">Framer Motion</span>
+        <span class="tool-chip">CSS Transitions</span>
+        <span class="tool-chip">ScrollTrigger</span>
+        <span class="tool-chip">Canvas API</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- LAYER 4 — SPATIAL -->
+  <div class="layer" id="spatial" style="--layer-color: var(--c4);">
+    <div class="layer-header">
+      <div class="layer-accent" style="background: var(--c4); width: 6px;"></div>
+      <div class="layer-header-content">
+        <span class="layer-num" style="background:var(--c4);">LAYER 04</span>
+        <div class="layer-title">Spatial Data, Maps & Visualisation
+          <em>See where things happen. Tell geographic stories.</em>
+        </div>
+        <span class="layer-tag" style="--layer-color:var(--c4);">Intermediate · 4–6 weeks</span>
+      </div>
+    </div>
+    <div class="layer-body">
+      <p class="layer-desc">
+        Spatial data is one of the most powerful storytelling tools available. Maps make abstract numbers tangible and human. <strong>D3.js</strong> is the JavaScript library behind most data journalism at the New York Times, Reuters, and The Guardian. <strong>Observable</strong> (by the creator of D3, Mike Bostock) is a notebook environment for live, collaborative data visualisation — increasingly paired with AI. Stanford Library now runs AI-assisted data visualisation workshops as standard.
+      </p>
+
+      <div class="res-col">
+        <h4>Data & Maps</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://observablehq.com" target="_blank">Observable HQ</a>
+            <div class="res-sub">The most innovative data visualisation platform. Live notebooks, D3 examples, a growing AI integration. Used by data journalists worldwide.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://simonwillison.net/tags/visualization/" target="_blank">Simon Willison's Blog — Visualisation</a>
+            <div class="res-sub">The best practitioner writing on AI + data visualisation. Datasette creator. Essential reading for AI-assisted data work.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://www.mapbox.com/tutorials" target="_blank">Mapbox Tutorials</a>
+            <div class="res-sub">Interactive mapping platform used globally. Their tutorials go from "first map" to custom 3D terrain and animated routes.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="res-col">
+        <h4>D3.js & Charts</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://d3js.org" target="_blank">D3.js Official Docs</a>
+            <div class="res-sub">The gold standard for data-driven documents. Complex, powerful, worth learning. Pair with Observable for the easiest entry.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://www.chartjs.org/docs/latest/getting-started/" target="_blank">Chart.js — Getting Started</a>
+            <div class="res-sub">Simpler than D3, excellent for beginners. 8 chart types, responsive, works directly in HTML. Claude can write Chart.js code for you instantly.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://plotly.com/javascript/" target="_blank">Plotly.js</a>
+            <div class="res-sub">Publication-quality scientific charts, maps, and 3D plots. The go-to for scientists and data professionals.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tools-row">
+        <span class="tool-chip">D3.js</span>
+        <span class="tool-chip">Observable Plot</span>
+        <span class="tool-chip">Mapbox GL</span>
+        <span class="tool-chip">Leaflet.js</span>
+        <span class="tool-chip">Chart.js</span>
+        <span class="tool-chip">Plotly</span>
+        <span class="tool-chip">Datasette</span>
+        <span class="tool-chip">GeoJSON</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- LAYER 5 — AI + LLM -->
+  <div class="layer" id="ai-llm" style="--layer-color: var(--c5);">
+    <div class="layer-header">
+      <div class="layer-accent" style="background: var(--c5); width: 6px;"></div>
+      <div class="layer-header-content">
+        <span class="layer-num" style="background:var(--c5);">LAYER 05</span>
+        <div class="layer-title">AI, LLMs & The Intelligence Layer
+          <em>Make your work reason, generate, and remember.</em>
+        </div>
+        <span class="layer-tag" style="--layer-color:var(--c5);">Intermediate–Advanced · Ongoing</span>
+      </div>
+    </div>
+    <div class="layer-body">
+      <p class="layer-desc">
+        LLMs are now the intelligence engine inside every creative workflow. The Anthropic Claude API, with its <strong>Artifacts</strong> feature (generating live HTML/CSS/JS/SVG in chat), is the fastest creative prototyping environment available today. Research from NeurIPS 2025 shows that systems combining LLMs with SVG, animation, and natural language have already crossed into co-creative territory. <strong>RAG (Retrieval-Augmented Generation)</strong> — which you used to build Brother George's chatbot — is the key technique for grounding AI in real human knowledge.
+      </p>
+
+      <div class="res-col">
+        <h4>API & Prompt Engineering</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank">Anthropic Prompt Engineering Guide</a>
+            <div class="res-sub">The definitive guide to prompting Claude effectively. Covers XML tags, chain-of-thought, examples, and structured outputs.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://www.coursera.org/courses?query=generative+ai" target="_blank">Coursera — Generative AI Specializations</a>
+            <div class="res-sub">Google's 6-month certificate covers Gemini, RAG, agentic workflows, and AI product strategy. Beginner-friendly.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://simonw.substack.com" target="_blank">Simon Willison's Newsletter</a>
+            <div class="res-sub">Weekly dispatch from the world's most reliable AI experimenter. Covers LLM developments, SVG generation, coding agents — all with code.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="res-col">
+        <h4>Build with AI</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://arxiv.org/abs/2511.06297" target="_blank">Decomate — LLM Co-Creative SVG Animation (NeurIPS 2025)</a>
+            <div class="res-sub">Groundbreaking system where Claude Sonnet animates SVGs from natural language. Shows exactly what's possible now.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://lifelong-learning.ox.ac.uk/courses/generative-ai-for-creative-professionals" target="_blank">Oxford — Generative AI for Creative Professionals</a>
+            <div class="res-sub">University of Oxford online course. Covers AI in branding, XR storytelling, and dynamic interactive content for non-developers.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://www.coursera.org/specializations/generative-ai-for-creative-workflows" target="_blank">Adobe — Generative AI for Creative Workflows (Coursera)</a>
+            <div class="res-sub">Three-course specialization. Firefly, Photoshop, Illustrator, Acrobat as AI collaborators. Concept to polished deliverable.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tools-row">
+        <span class="tool-chip">Claude API</span>
+        <span class="tool-chip">Anthropic Artifacts</span>
+        <span class="tool-chip">RAG</span>
+        <span class="tool-chip">OpenAI API</span>
+        <span class="tool-chip">Prompt Engineering</span>
+        <span class="tool-chip">LangChain</span>
+        <span class="tool-chip">Claude Code</span>
+        <span class="tool-chip">MCP Servers</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- LAYER 6 — STORYTELLING & VIDEO -->
+  <div class="layer" id="storytelling" style="--layer-color: var(--c6);">
+    <div class="layer-header">
+      <div class="layer-accent" style="background: var(--c6); width: 6px;"></div>
+      <div class="layer-header-content">
+        <span class="layer-num" style="background:var(--c6);">LAYER 06</span>
+        <div class="layer-title">Storytelling, Video & Human-AI Narrative
+          <em>The most powerful layer. Technology serving the human story.</em>
+        </div>
+        <span class="layer-tag" style="--layer-color:var(--c6);">All Levels · Ongoing</span>
+      </div>
+    </div>
+    <div class="layer-body">
+      <p class="layer-desc">
+        This is where all the layers converge. Stanford researchers note that <strong>"human creativity is still the most important ingredient"</strong> — AI brings speed, humans bring meaning, emotion, and intent. AI video storytelling in 2026 works as a creative partnership: humans provide narrative structure and emotional direction, AI handles visual rendering, pacing, and iteration. The key shift is going from AI-assisted (using a tool to generate a draft) to <strong>AI-fluent</strong> (briefing AI well enough that the first output is already close to what you need).
+      </p>
+
+      <div class="res-col">
+        <h4>Storytelling with AI</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://www.thegutenberg.com/blog/ai-video-storytelling-with-ai-fluency/" target="_blank">AI Video Storytelling & AI Fluency (2026)</a>
+            <div class="res-sub">The clearest explanation of the difference between AI-assisted and AI-fluent. Must read for creators in 2026.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://news.stanford.edu/stories/2026/03/generative-ai-creative-collaboration-visual-artists" target="_blank">Stanford — AI as Creative Collaborator (2026)</a>
+            <div class="res-sub">Stanford researchers on training AI to augment human creativity for precise visual storytelling. Open-source tools included.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://www.coursera.org/learn/ai-for-video-production" target="_blank">Coursera — AI for Video Production</a>
+            <div class="res-sub">Beginner-friendly. Covers scriptwriting with AI, editing workflows, subtitle generation, and narrative structure.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="res-col">
+        <h4>Browser-Based Video / Narrative</h4>
+        <ul class="res-list">
+          <li class="res-item">
+            <a class="res-link" href="https://scrollytelling.io" target="_blank">Scrollytelling</a>
+            <div class="res-sub">Framework for building narrative scroll-driven experiences — the format used by The New York Times and BBC for their best interactive stories.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://github.com/terkelg/awesome-creative-coding" target="_blank">Awesome Creative Coding (GitHub)</a>
+            <div class="res-sub">The most comprehensive curated list of creative coding tools, courses, and communities. Everything from p5.js to shader art.</div>
+          </li>
+          <li class="res-item">
+            <a class="res-link" href="https://www.kadenze.com" target="_blank">Kadenze — Creative Coding Courses</a>
+            <div class="res-sub">University-level creative coding in p5.js, TensorFlow, Max/Jitter, and ChucK. Design meets code meets AI.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tools-row">
+        <span class="tool-chip">Scrollytelling</span>
+        <span class="tool-chip">Sora / Runway</span>
+        <span class="tool-chip">FramePack</span>
+        <span class="tool-chip">Adobe Firefly</span>
+        <span class="tool-chip">Charisma.ai</span>
+        <span class="tool-chip">Rive</span>
+        <span class="tool-chip">HTML Canvas → MP4</span>
+        <span class="tool-chip">Web Video API</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /layers -->
+
+
+<!-- ══════ WORKFLOW ══════ -->
+<div class="workflow-wrap" id="workflow">
+  <div class="divider" style="margin-bottom:2rem;">
+    <div class="divider-line"></div>
+    <div class="divider-label">The Workflow</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="workflow-card">
+    <div class="workflow-title">Human + AI Creative Process</div>
+    <div class="workflow-sub">How to make a video, story, or interactive experience from an idea to a finished artifact</div>
+
+    <div class="workflow-steps">
+      <div class="wf-step">
+        <div class="wf-step-num">01</div>
+        <div class="wf-step-title">Human: Provide Intent</div>
+        <div class="wf-step-desc">Write your story, your message, your purpose in plain language. This is the irreplaceable human input. Emotion, context, meaning — only you hold these.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-step-num">02</div>
+        <div class="wf-step-title">AI: Generate Structure</div>
+        <div class="wf-step-desc">Prompt Claude (or another LLM) with your intent. Get back HTML, SVG, CSS animation, a narrative arc, or a visual layout. Review and guide.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-step-num">03</div>
+        <div class="wf-step-title">Iterate Together</div>
+        <div class="wf-step-desc">Refine in a loop. Human judges the output ("make this more emotional", "add the map of India", "animate the stations"). AI executes precisely.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-step-num">04</div>
+        <div class="wf-step-title">Add Data & Space</div>
+        <div class="wf-step-desc">Layer in spatial data, images, and real-world context using D3, Mapbox, or Chart.js. AI helps write the integration code while you design the story.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-step-num">05</div>
+        <div class="wf-step-title">Animate & Publish</div>
+        <div class="wf-step-desc">Use GSAP, CSS keyframes, or Three.js to bring the piece to life. Export as HTML (shareable immediately), video (screen record), or embed anywhere.</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-step-num">06</div>
+        <div class="wf-step-title">Build the Intelligence Layer</div>
+        <div class="wf-step-desc">Capture decisions, context, and outcomes. This is what turns a single project into a growing knowledge system — the thing that makes humans wiser over time.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════ WISDOM LAYER ══════ -->
+<div class="wisdom-wrap" id="wisdom">
+  <div class="divider" style="margin-bottom:2rem;">
+    <div class="divider-line"></div>
+    <div class="divider-label">Making Humans Wiser</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="wisdom-grid">
+    <div class="wisdom-card">
+      <div class="wisdom-icon">🧠</div>
+      <div class="wisdom-title">The Intelligence Layer Principle</div>
+      <div class="wisdom-text">As Y Combinator's partner explained: capture not just what was decided, but why, in what context, and what resulted. Build this for organisations, communities, and families. It is the loop that converts experience into wisdom.</div>
+    </div>
+    <div class="wisdom-card">
+      <div class="wisdom-icon">📖</div>
+      <div class="wisdom-title">RAG as Wisdom Architecture</div>
+      <div class="wisdom-text">Retrieval-Augmented Generation is the technical method for this. Store 30 years of knowledge. Let AI surface the right piece at the right moment. Brother George's chatbot is the prototype of what every institution needs.</div>
+    </div>
+    <div class="wisdom-card">
+      <div class="wisdom-icon">🔁</div>
+      <div class="wisdom-title">Closed Loop Learning</div>
+      <div class="wisdom-text">Every creative project should feed back into your knowledge base. What worked? What failed? What would you tell your future self? This is the closed loop that separates practitioners from masters.</div>
+    </div>
+    <div class="wisdom-card">
+      <div class="wisdom-icon">🌍</div>
+      <div class="wisdom-title">Stories as Spatial Data</div>
+      <div class="wisdom-text">Every human story has a geography. Where were you when the decision was made? Which map did God send you to? Layering location onto narrative creates a new kind of memory — one that generations can inhabit, not just read.</div>
+    </div>
+    <div class="wisdom-card">
+      <div class="wisdom-icon">✦</div>
+      <div class="wisdom-title">Human Creativity Stays Primary</div>
+      <div class="wisdom-text">Stanford, Oxford, and Adobe all agree: AI accelerates execution, but the creative judgment, moral discernment, and emotional intelligence that make something true — those still live only in you. The skill is learning to direct AI the way you direct a gifted assistant.</div>
+    </div>
+    <div class="wisdom-card">
+      <div class="wisdom-icon">🏗️</div>
+      <div class="wisdom-title">Build the Stack in Order</div>
+      <div class="wisdom-text">Don't skip to AI video before you can read HTML. Don't skip to D3 before you understand SVG. Each layer amplifies the next. Two months of foundations produces a decade of capability.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════ BOTTOM LINE ══════ -->
+<div class="bottom-line">
+  <div class="bl-card">
+    <div class="bl-label">◈ The Bottom Line</div>
+    <h2>You Already Know the Most Important Part.</h2>
+    <p>
+      You built a RAG chatbot for a ministry. You wrote HTML chronicles of your family's story. You asked the intelligence layer question before most technology teams have. <strong>The stack you are building is the right one.</strong>
+    </p>
+    <p>
+      Start with MDN for HTML/CSS. Move to The Coding Train for p5.js and SVG. Add Observable for data and maps. Then place Claude as the intelligence engine at the centre — prompting it to generate, animate, and connect everything you build. In six months, you will have the creative technology stack that most studios spend years acquiring.
+    </p>
+    <p>
+      But the deepest truth is this: <strong>technology that makes humans wiser is not primarily a technical problem.</strong> It is a design problem. What questions should be remembered? What patterns should be surfaced? What does the next generation need to see in order to make better choices? You answered those questions beautifully in the May 2026 chronicle — for Isaac and Nehemiah, built as an HTML artifact, structured with AEO principles, with an intelligence layer that will outlast any technology it runs on.
+    </p>
+    <p>
+      <strong>That is the work. Keep building.</strong>
+    </p>
+  </div>
+</div>
+
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <p>Compiled May 2026 · Human–AI Creative Intelligence Roadmap · Built with HTML, CSS, and research across 7 domains</p>
+</footer>
+
+</body>
+</html>
